@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulic Press Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="instructions">
+        <h1>Hydraulic Press Prototype</h1>
+        <p>MASH ANY KEYS TO CRUSH!</p>
+        <div id="error-log" style="color: red; font-family: monospace; z-index: 1000; position: absolute; top: 100px; left: 20px;"></div>
+    </div>
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            const errDiv = document.getElementById('error-log');
+            errDiv.innerHTML += `<p>${msg} at ${line}:${col}</p>`;
+            return false;
+        };
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
